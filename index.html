@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yuri Nails | Salón de Uñas y Servicio a Domicilio</title>
+  <!-- Fuentes de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <!-- Tu archivo de estilos -->
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <nav>
+    <a href="#inicio" class="logo-marca">
+      <img src="logo_yuri_nails.jpeg" alt="Logo Yuri Nails">
+      <span>Yuri Nails</span>
+    </a>
+
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#ubicacion">Ubicación</a></li>
+      <li><a href="#citas" class="btn-nav">Agendar Cita</a></li>
+    </ul>
+  </nav>
+
+  <!-- PORTADA (HERO) -->
+  <header id="inicio" class="hero">
+    <span class="subtitulo-hero">SALÓN DE UÑAS Y SERVICIO A DOMICILIO</span>
+    <h1>Arte, detalle y elegancia en tus manos</h1>
+    <p>Diseños sencillos y diseños elaborados. Atención en salón o a domicilio</p>
+  </header>
+
+  <!-- SECCIÓN DE SERVICIOS / DISEÑOS -->
+  <section id="servicios">
+    <h2>Diseños</h2>
+    <p class="subtitulo-seccion">Atención de Lunes a Domingo • 7:00 AM – 6:00 PM • Servicio a domicilio (+$1.00 extra)</p>
+
+    <div class="contenedor-tarjetas">
+      <!-- Tarjeta 1 -->
+      <article>
+        <img src="uña1.jpeg" alt="Diseño de Pies">
+        <h3>Diseño de Pies</h3>
+        <p>Incluye pedicura y limpieza en seco, con material de preferencia de la clienta más una decoración.</p>
+        <button type="button" class="btn-elegir" data-servicio="Diseño de Pies">Elegir diseño</button>
+      </article>
+
+      <!-- Tarjeta 2 -->
+      <article>
+        <img src="uña2.jpeg" alt="Diseño Sencillo">
+        <h3>Diseño Elaborado</h3>
+        <p>Uñas en forma de almendra con detalles finos en blanco, acabado delicado y natural.</p>
+        <button type="button" class="btn-elegir" data-servicio="Diseño Sencillo">Elegir diseño</button>
+      </article>
+
+      <!-- Tarjeta 3 -->
+      <article>
+        <img src="uña3.jpeg" alt="Diseño Elaborado">
+        <h3>Diseño Sencillo</h3>
+        <p>Set en punta cuadrada, con detalles en blanco, pedrería y diseño a mano alzada.</p>
+        <button type="button" class="btn-elegir" data-servicio="Diseño Elaborado">Elegir diseño</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECCIÓN DE UBICACIÓN -->
+  <section id="ubicacion">
+    <h2>Ubicación</h2>
+    <p class="subtitulo-seccion">Visítanos en nuestro estudio o solicita atención en la comodidad de tu hogar.</p>
+
+    <div class="contenedor-mapa">
+      <!-- enlace exacto de Google Maps -->
+      <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3873.8911825562263!2d-89.70634162490812!3d13.845569886556023!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTPCsDUwJzQ0LjEiTiA4OcKwNDInMTMuNiJX!5e0!3m2!1ses!2ssv!4v1797980017267!5m2!1ses!2ssv" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
+      </iframe>
+    </div>
+  </section>
+
+  <!-- SECCIÓN DE AGENDAR CITA -->
+  <section id="citas">
+    <h2>Agenda tu Cita</h2>
+    <p class="subtitulo-seccion">Completa tus datos y envía tu reserva directo a nuestro WhatsApp.</p>
+
+    <form id="form-cita">
+      <label for="nombre">Pon tu nombre y un apellido:</label>
+      <input type="text" id="nombre" placeholder="Ej. María López" required>
+
+      <label for="servicio">Diseño a elegir:</label>
+      <select id="servicio" required>
+        <option value="Diseño de Pies">Diseño de Pies</option>
+        <option value="Diseño Sencillo">Diseño Sencillo</option>
+        <option value="Diseño Elaborado">Diseño Elaborado</option>
+        <option value="Diseño Personalizado (Con foto de referencia)">Diseño Personalizado / Otra foto</option>
+      </select>
+
+      <!-- Campo oculto que aparece solo al elegir Diseño Personalizado -->
+      <div id="campo-foto" style="display: none;">
+        <label for="foto-referencia">Sube tu foto de referencia (opcional):</label>
+        <input type="file" id="foto-referencia" accept="image/*">
+        <img id="preview-foto" src="" alt="Vista previa" style="display: none; width: 100%; max-height: 200px; object-fit: cover; border-radius: 10px; margin-top: 8px;">
+        <small style="color: #5C5552; font-size: 0.8rem;">* Podrás adjuntar esta imagen directo en el chat de WhatsApp al enviar tu cita.</small>
+      </div>
+
+      <label for="modalidad">Modalidad del servicio:</label>
+      <select id="modalidad">
+        <option value="En el estudio">En el estudio de Yuri Nails</option>
+        <option value="A domicilio">Servicio a domicilio ($1.00 extra)</option>
+      </select>
+
+      <!-- Campo oculto que aparece solo al elegir Servicio a domicilio -->
+      <div id="campo-direccion" style="display: none;">
+        <label for="direccion-cliente">Tu dirección exacta:</label>
+        <input type="text" id="direccion-cliente" placeholder="Colonia, pasaje, color de casa...">
+      </div>
+
+      <label for="fecha">Fecha deseada (Lunes a Domingo):</label>
+      <input type="date" id="fecha" required>
+
+      <label for="hora">Hora preferida (7:00 AM - 6:00 PM):</label>
+      <input type="time" id="hora" min="07:00" max="18:00" required>
+      <small style="color: #5C5552; font-size: 0.8rem; margin-top: -8px;">Puedes elegir la hora y minuto exacto.</small>
+
+      <button type="submit" class="btn-whatsapp">Enviar cita por WhatsApp</button>
+    </form>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <div class="footer-contenido">
+      <h3>Yuri Nails</h3>
+      <p>Arte, detalle y elegancia en tus manos</p>
+      <p class="footer-redes">
+        Síguenos en Instagram: <a href="https://www.instagram.com/yuri.nails_?bqrl=MWhlNjNpcnc2YWdzdw==" target="_blank">@yuri.nails_</a>
+      </p>
+      <hr class="footer-linea">
+      <p class="footer-creditos">© 2026 Yuri Nails • Diseño web desarrollado por DMTech</p>
+    </div>
+  </footer>
+
+  <!-- Tu archivo JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
