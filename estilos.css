@@ -5,6 +5,12 @@
   padding: 0;
 }
 
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -464,50 +470,44 @@ footer {
     font-size: 0.9rem;
   }
 
-  .btn-nav {
-    padding: 6px 14px;
-  }
-
   .hero {
-    padding: 60px 6% 70px;
+    padding: 55px 5% 65px;
   }
 
   .hero h1 {
-    font-size: 2rem;
-  }
-
-  .hero p {
-    font-size: 0.95rem;
-  }
-
-  section h2 {
-    font-size: 1.85rem;
+    font-size: 1.9rem;
   }
 
   .carrusel-contenedor {
-    height: 360px;
+    height: 350px;
+    max-width: 100%;
   }
 
   .foto-portafolio {
-    width: 240px;
-    height: 330px;
+    width: 225px;
+    height: 315px;
   }
 
   .foto-portafolio.izquierda {
-    transform: translateX(-85px) scale(0.8);
+    transform: translateX(-75px) scale(0.8);
   }
 
   .foto-portafolio.derecha {
-    transform: translateX(85px) scale(0.8);
+    transform: translateX(75px) scale(0.8);
   }
 
   .carrusel-btn {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     font-size: 1rem;
   }
 
+  #citas {
+    padding: 40px 5% 70px;
+  }
+
   #form-cita {
-    padding: 24px 18px;
+    width: 100%;
+    padding: 22px 16px;
   }
 }
