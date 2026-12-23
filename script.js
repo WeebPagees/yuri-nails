@@ -105,3 +105,108 @@ formCita.addEventListener("submit", function (e) {
   const urlWhatsApp = `https://wa.me/${TELEFONO_YURI}?text=${encodeURIComponent(mensaje)}`;
   window.open(urlWhatsApp, "_blank");
 });
+
+// === CARRUSEL 3D DESLIZABLE DEL PORTAFOLIO ===
+const tarjetasPortafolio = Array.from(document.querySelectorAll(".foto-portafolio"));
+const contenedorCarrusel = document.querySelector(".carrusel-contenedor");
+const btnPrev = document.querySelector(".carrusel-btn.prev");
+const btnNext = document.querySelector(".carrusel-btn.next");
+const contenedorPuntos = document.getElementById("carrusel-puntos");
+
+if (tarjetasPortafolio.length > 0 && contenedorCarrusel) {
+  let indiceActual = 0;
+  const total = tarjetasPortafolio.length;
+
+  // Crear los puntitos de navegación
+  tarjetasPortafolio.forEach((_, idx) => {
+    const punto = document.createElement("button");
+    punto.type = "button";
+    punto.classList.add("punto");
+    punto.setAttribute("aria-label", `Ver foto ${idx + 1}`);
+    punto.addEventListener("click", () => {
+      indiceActual = idx;
+      actualizarCarrusel();
+    });
+    contenedorPuntos.appendChild(punto);
+  });
+
+  const puntos = Array.from(document.querySelectorAll(".punto"));
+
+  function actualizarCarrusel() {
+    tarjetasPortafolio.forEach((tarjeta, idx) => {
+      tarjeta.className = "foto-portafolio";
+
+      // Distancia circular respecto a la foto activa
+      let diff = (idx - indiceActual + total) % total;
+
+      if (diff === 0) {
+        tarjeta.classList.add("activa");
+      } else if (diff === 1) {
+        tarjeta.classList.add("derecha");
+      } else if (diff === total - 1) {
+        tarjeta.classList.add("izquierda");
+      } else if (diff <= total / 2) {
+        tarjeta.classList.add("atras-der");
+      } else {
+        tarjeta.classList.add("atras-izq");
+      }
+    });
+
+    puntos.forEach((p, idx) => {
+      p.classList.toggle("activo", idx === indiceActual);
+    });
+  }
+
+  function siguienteFoto() {
+    indiceActual = (indiceActual + 1) % total;
+    actualizarCarrusel();
+  }
+
+  function anteriorFoto() {
+    indiceActual = (indiceActual - 1 + total) % total;
+    actualizarCarrusel();
+  }
+
+  // Botones de flecha
+  if (btnNext) btnNext.addEventListener("click", siguienteFoto);
+  if (btnPrev) btnPrev.addEventListener("click", anteriorFoto);
+
+  // Permitir tocar la foto de la izquierda o derecha para traerla al frente
+  tarjetasPortafolio.forEach((tarjeta) => {
+    tarjeta.addEventListener("click", () => {
+      if (tarjeta.classList.contains("derecha")) siguienteFoto();
+      if (tarjeta.classList.contains("izquierda")) anteriorFoto();
+    });
+  });
+
+  // Deslizamiento con dedo (Touch en celular) y arrastre (Mouse en PC)
+  let inicioX = 0;
+  let arrastrando = false;
+
+  contenedorCarrusel.addEventListener("touchstart", (e) => {
+    inicioX = e.touches[0].clientX;
+  }, { passive: true });
+
+  contenedorCarrusel.addEventListener("touchend", (e) => {
+    const finX = e.changedTouches[0].clientX;
+    const distancia = inicioX - finX;
+    if (distancia > 40) siguienteFoto();
+    else if (distancia < -40) anteriorFoto();
+  });
+
+  contenedorCarrusel.addEventListener("mousedown", (e) => {
+    arrastrando = true;
+    inicioX = e.clientX;
+  });
+
+  window.addEventListener("mouseup", (e) => {
+    if (!arrastrando) return;
+    arrastrando = false;
+    const distancia = inicioX - e.clientX;
+    if (distancia > 40) siguienteFoto();
+    else if (distancia < -40) anteriorFoto();
+  });
+
+  // Iniciar en la primera foto
+  actualizarCarrusel();
+}
